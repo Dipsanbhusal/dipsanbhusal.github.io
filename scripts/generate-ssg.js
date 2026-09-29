@@ -121,11 +121,11 @@ function generateMetaTags({
   type = 'website',
   lang = 'en',
   date,
-  author = 'khumnath',
+  author = 'Dipsan Bhusal',
   tags = [],
   alternates = {},
 }) {
-  const fullTitle = `${title} | ${lang === 'ne' ? 'खुमनाथको प्रयोगशाला' : "khumnath's lab"}`;
+  const fullTitle = `${title} | ${lang === 'ne' ? 'दिप्सन भुसाल' : "Dipsan Bhusal"}`;
   const fullUrl = url.startsWith('http') ? url : `${BASE_URL}${url}`;
   const fullImage = image ? (image.startsWith('http') ? image : `${BASE_URL}${image}`) : `${BASE_URL}/assets/img/home/home-heading.jpg`;
 
@@ -168,7 +168,7 @@ function generateMetaTags({
       },
       "publisher": {
         "@type": "Organization",
-        "name": "khumnath",
+        "name": "Dipsan Bhusal",
         "logo": {
           "@type": "ImageObject",
           "url": "${BASE_URL}/android-chrome-192x192.png"
@@ -187,7 +187,7 @@ function generateMetaTags({
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "khumnath's lab",
+      "name": "Dipsan Bhusal",
       "url": "${BASE_URL}",
       "description": ${JSON.stringify(description)},
       "inLanguage": "${lang}"
@@ -198,7 +198,7 @@ function generateMetaTags({
   return `
     <title>${escapeHtml(fullTitle)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta name="keywords" content="${escapeHtml(tags.join(', ') || 'khumnath, bikram sambat, nepali calendar, panchang, astrology, nepdate')}" />
+    <meta name="keywords" content="${escapeHtml(tags.join(', ') || 'dipsan bhusal, developer, portfolio, react, vite, blog')}" />
     <meta name="author" content="${escapeHtml(author)}" />
     <link rel="canonical" href="${escapeHtml(fullUrl)}" />${alternateTags}
     
@@ -208,7 +208,7 @@ function generateMetaTags({
     <meta property="og:title" content="${escapeHtml(fullTitle)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:image" content="${escapeHtml(fullImage)}" />
-    <meta property="og:site_name" content="${lang === 'ne' ? 'खुमनाथको प्रयोगशाला' : "khumnath's lab"}" />
+    <meta property="og:site_name" content="${lang === 'ne' ? 'दिप्सन भुसाल' : "Dipsan Bhusal"}" />
     <meta property="og:locale" content="${lang === 'ne' ? 'ne_NP' : 'en_US'}" />${articleMeta}
 
     <!-- Twitter -->
@@ -360,8 +360,8 @@ export function buildSSG() {
     },
     {
       path: '/en',
-      title: 'Home (English) - khumnath\'s lab',
-      description: 'Explore thoughts, tutorials, and projects on modern software engineering, astronomy engines, and utilities.',
+      title: 'Home (English) - Dipsan Bhusal',
+      description: 'Explore thoughts, tutorials, and projects on modern software engineering, web architectures, and experiments.',
       priority: '1.0',
       changefreq: 'daily',
       lang: 'en',
@@ -369,8 +369,8 @@ export function buildSSG() {
     },
     {
       path: '/ne',
-      title: 'गृहपृष्ठ (नेपाली) - खुमनाथको प्रयोगशाला',
-      description: 'अनुसन्धान, प्रविधि, लिनक्स, एन्ड्रोइड, क्यालेन्डर र ज्योतिषीय गणना सम्बन्धी लेखहरू र सफ्टवेयर परियोजनाहरू।',
+      title: 'गृहपृष्ठ (नेपाली) - दिप्सन भुसाल',
+      description: 'अनुसन्धान, प्रविधि, सफ्टवेयर इन्जिनियरिङ र नयाँ प्रयोगहरू सम्बन्धी लेखहरू र सफ्टवेयर परियोजनाहरू।',
       priority: '1.0',
       changefreq: 'daily',
       lang: 'ne',
@@ -379,7 +379,7 @@ export function buildSSG() {
     {
       path: '/about',
       title: 'About Me',
-      description: 'Learn more about Khumnath, software developer, creator of Nepdate, Bikram Sambat calendar, and astronomical calculation systems.',
+      description: 'Learn more about Dipsan Bhusal, software developer, web engineer, and technology enthusiast.',
       priority: '0.8',
       changefreq: 'monthly',
       lang: 'en',
@@ -388,7 +388,7 @@ export function buildSSG() {
     {
       path: '/post-list',
       title: 'Blog & Articles',
-      description: 'Read the latest blog posts, updates, tutorials, and software releases by Khumnath.',
+      description: 'Read the latest blog posts, updates, tutorials, and engineering notes by Dipsan Bhusal.',
       priority: '0.9',
       changefreq: 'weekly',
       lang: 'en',

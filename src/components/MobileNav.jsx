@@ -23,7 +23,7 @@ const MobileNav = () => {
     path: btn.key === "home" ? "/" : `/${btn.key}`
   }));
 
-  const maxVisible = 4; // 4 items + More button = 5 total slots
+  const maxVisible = 4;
   let visibleItems = allMenuItems;
   let hiddenItems = [];
 
@@ -33,10 +33,9 @@ const MobileNav = () => {
   }
 
   return (
-    <nav className="notranslate fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#252525]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-safe shadow-[0_-1px_3px_rgba(0,0,0,0.05)]">
-      <div className="flex justify-around items-center h-16 relative">
+    <nav className="notranslate fixed bottom-0 left-0 right-0 z-50 bg-white/85 dark:bg-[#0c1220]/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-2xl transition-colors duration-300">
+      <div className="flex justify-around items-center h-16 relative px-2">
 
-        {/* Visible Items */}
         {/* Visible Items */}
         {visibleItems.map(item => (
           item.href ? (
@@ -47,10 +46,10 @@ const MobileNav = () => {
               rel="noopener noreferrer"
               onClick={() => setShowMore(false)}
               suppressHydrationWarning
-              className="flex flex-col items-center justify-center w-full h-full space-y-1 active:scale-95 transition-transform duration-100 ease-in-out text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+              className="flex flex-col items-center justify-center w-full h-full py-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
-              <i className={`${item.icon} text-xl`}></i>
-              <span className="text-[10px] uppercase font-medium tracking-wide">{item.label}</span>
+              <i className={`${item.icon} text-lg mb-0.5`}></i>
+              <span className="text-[10px] font-semibold tracking-tight">{item.label}</span>
             </a>
           ) : (
             <NavLink
@@ -60,33 +59,36 @@ const MobileNav = () => {
               suppressHydrationWarning
               data-discover="true"
               className={({ isActive }) => `
-              flex flex-col items-center justify-center w-full h-full space-y-1 active:scale-95 transition-transform duration-100 ease-in-out
-              ${isActive ? 'text-primary dark:text-blue-400' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'}
-            `}
+                flex flex-col items-center justify-center w-full h-full py-1 transition-all
+                ${isActive
+                  ? 'text-indigo-600 dark:text-indigo-400 font-bold scale-105'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }
+              `}
             >
-              <i className={`${item.icon} text-xl`}></i>
-              <span className="text-[10px] uppercase font-medium tracking-wide">{item.label}</span>
+              <i className={`${item.icon} text-lg mb-0.5`}></i>
+              <span className="text-[10px] tracking-tight">{item.label}</span>
             </NavLink>
           )
         ))}
 
-        {/* More Button and Popup */}
+        {/* More Button */}
         {hiddenItems.length > 0 && (
           <div className="w-full h-full relative flex flex-col items-center justify-center" ref={moreMenuRef}>
             <button
               onClick={() => setShowMore(!showMore)}
-              className={`flex flex-col items-center justify-center w-full h-full space-y-1 active:scale-95 transition-transform duration-100 ease-in-out
-                ${showMore ? 'text-primary dark:text-blue-400' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'}
+              className={`flex flex-col items-center justify-center w-full h-full py-1 transition-colors
+                ${showMore ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}
               `}
             >
-              <i className="fa fa-ellipsis-h text-xl"></i>
-              <span className="text-[10px] uppercase font-medium tracking-wide">{lang.navigation.more}</span>
+              <i className="fa fa-ellipsis-h text-lg mb-0.5"></i>
+              <span className="text-[10px] font-semibold tracking-tight">{lang.navigation.more}</span>
             </button>
 
             {/* Popup Menu */}
             {showMore && (
-              <div className="absolute bottom-16 right-2 w-48 bg-white dark:bg-[#2b2b2b] rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden animate-fade-in-up origin-bottom-right">
-                <div className="py-2">
+              <div className="absolute bottom-18 right-2 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-in-up origin-bottom-right p-1.5">
+                <div className="space-y-1">
                   {hiddenItems.map(item => (
                     item.href ? (
                       <a
@@ -96,12 +98,10 @@ const MobileNav = () => {
                         rel="noopener noreferrer"
                         onClick={() => setShowMore(false)}
                         suppressHydrationWarning
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                        className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                       >
-                        <div className="w-6 text-center">
-                          <i className={`${item.icon} text-lg`}></i>
-                        </div>
-                        <span className="uppercase tracking-wide text-xs">{item.label}</span>
+                        <i className={`${item.icon} text-sm text-slate-400 w-5 text-center`}></i>
+                        <span>{item.label}</span>
                       </a>
                     ) : (
                       <NavLink
@@ -111,16 +111,15 @@ const MobileNav = () => {
                         suppressHydrationWarning
                         data-discover="true"
                         className={({ isActive }) => `
-                        flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors
-                        ${isActive
-                            ? 'bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400'
-                            : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'}
-                      `}
+                          flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors
+                          ${isActive
+                            ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }
+                        `}
                       >
-                        <div className="w-6 text-center">
-                          <i className={`${item.icon} text-lg`}></i>
-                        </div>
-                        <span className="uppercase tracking-wide text-xs">{item.label}</span>
+                        <i className={`${item.icon} text-sm w-5 text-center`}></i>
+                        <span>{item.label}</span>
                       </NavLink>
                     )
                   ))}

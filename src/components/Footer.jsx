@@ -3,12 +3,22 @@ import { Link } from "react-router-dom";
 import { useConfig } from "../utils/ConfigContext";
 
 const Footer = () => {
-  const { owner } = useConfig();
+  const { owner, currentLang } = useConfig();
   return (
-    <footer className="text-center text-sm text-gray-500 dark:text-gray-400 mt-auto border-t border-gray-200 dark:border-gray-800">
-      <a href="/" suppressHydrationWarning className="hover:text-primary transition-colors">© {new Date().getFullYear()} Khumnath</a>
-      <span className="mx-2">•</span>
-      <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+    <footer className="text-center text-xs text-slate-500 dark:text-slate-400 py-3 transition-colors">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 font-medium">
+        <a href="/" suppressHydrationWarning className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          © {new Date().getFullYear()} {owner.brand}
+        </a>
+        <span className="opacity-40">•</span>
+        <Link to="/privacy-policy" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          {currentLang === 'ne' ? 'गोपनीयता नीति' : 'Privacy Policy'}
+        </Link>
+        <span className="opacity-40">•</span>
+        <Link to="/sitemap" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          {currentLang === 'ne' ? 'साइटम्याप' : 'Sitemap'}
+        </Link>
+      </div>
     </footer>
   );
 };

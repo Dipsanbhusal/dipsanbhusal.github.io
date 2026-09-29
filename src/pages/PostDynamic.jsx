@@ -248,17 +248,16 @@ const PostDynamic = () => {
     <Layout>
       <article className="max-w-4xl mx-auto space-y-8 animate-fade-in-up pb-20" suppressHydrationWarning>
 
-
         {shouldShowWidget && (
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-center">
-            <p className="text-blue-800 dark:text-blue-200 mb-2">
+          <div className="bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 text-center">
+            <p className="text-indigo-900 dark:text-indigo-200 text-xs sm:text-sm mb-2">
               This content is displayed in <span className="uppercase font-bold">{post.lang}</span> because a <span className="uppercase font-bold">{effectiveLang}</span> translation is missing.
             </p>
             <div id="google_translate_element" className="inline-block min-h-[40px]" suppressHydrationWarning={true}></div>
             <div className="mt-2">
               <button
                 onClick={handleManualInit}
-                className="text-xs text-blue-600 dark:text-blue-300 underline hover:text-blue-800 dark:hover:text-blue-100 cursor-pointer"
+                className="text-xs text-indigo-600 dark:text-indigo-400 underline hover:text-indigo-800 dark:hover:text-indigo-200 cursor-pointer"
               >
                 Widget not loading? Click here
               </button>
@@ -266,89 +265,93 @@ const PostDynamic = () => {
           </div>
         )}
 
-
-        <div className="text-center py-8 border-b border-gray-100 dark:border-gray-800">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mb-4">
-
+        {/* Article Header Card */}
+        <div className="glass-card p-6 sm:p-10 rounded-3xl text-center shadow-lg border border-slate-200/80 dark:border-white/10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
             {/* Title Icon */}
-            <img
-              src={post.img || '/assets/img/home/home-heading.jpg'}
-              alt={post.title}
-              className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-xl shadow-sm bg-white dark:bg-[#333] p-1 border border-gray-100 dark:border-gray-700"
-            />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[2px] bg-gradient-to-tr from-indigo-500 to-cyan-400 shrink-0 shadow-md">
+              <img
+                src={post.img || '/assets/img/home/home-heading.jpg'}
+                alt={post.title}
+                className="w-full h-full object-cover rounded-[14px] bg-slate-900"
+              />
+            </div>
 
-            <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
               {post.title}
             </h1>
           </div>
 
-
-          <div className="mb-6">
-            <div className="flex flex-wrap justify-center gap-3">
+          {/* Available Translations */}
+          {availableTranslations.length > 0 && (
+            <div className="mb-6 flex flex-wrap justify-center gap-2">
               {availableTranslations.map(t => (
                 <a
                   key={t.lang}
                   href={`/posts/${t.lang}/${t.slug}`}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${t.isAuto
-                    ? "bg-gray-50 dark:bg-zinc-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-700 border-gray-200 dark:border-zinc-700"
-                    : "bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border-indigo-100 dark:border-indigo-800"
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${t.isAuto
+                    ? "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700"
+                    : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border-indigo-200/60 dark:border-indigo-800/60 shadow-xs"
                     }`}
                   title={t.isAuto ? "Auto Translate" : "Manual Translation"}
                 >
                   <i className={`fa ${t.isAuto ? 'fa-magic' : 'fa-language'}`}></i>
-                  Read in {t.lang.toUpperCase()} {t.isAuto && <span className="text-[10px] opacity-70 border border-current rounded px-1">AUTO</span>}
+                  <span>Read in {t.lang.toUpperCase()}</span>
                 </a>
               ))}
             </div>
-          </div>
+          )}
 
-          <div className="flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-            <span className="flex items-center gap-2" suppressHydrationWarning>
-              <i className="fa fa-calendar"></i>
+          {/* Meta Info */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span className="flex items-center gap-1.5" suppressHydrationWarning>
+              <i className="fa fa-calendar text-indigo-500"></i>
               {new Date(post.date).toLocaleDateString(effectiveLang === 'ne' ? 'ne-NP' : 'en-US', { dateStyle: 'long' })}
             </span>
             {post.author && (
-              <span className="flex items-center gap-2">
-                <i className="fa fa-user"></i> {post.author}
+              <span className="flex items-center gap-1.5">
+                <i className="fa fa-user text-indigo-500"></i> {post.author}
               </span>
             )}
           </div>
 
-
+          {/* Tags */}
           {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-2 mt-4">
+            <div className="flex flex-wrap justify-center gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
               {post.tags.map(tag => (
-                <span key={tag} className="px-3 py-1 bg-gray-100 dark:bg-[#333] text-gray-600 dark:text-gray-300 rounded-full text-xs">
-                  # {tag}
+                <span key={tag} className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-mono">
+                  #{tag}
                 </span>
               ))}
             </div>
           )}
         </div>
 
-
-        <div className="markdown-body prose dark:prose-invert max-w-none" suppressHydrationWarning>
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            rehypePlugins={[rehypeRaw]}
-            components={{
-              img: ({ node, src, alt, ...props }) => {
-                let cleanSrc = src;
-                if (cleanSrc) {
-                  if (cleanSrc.startsWith("../assets/")) {
-                    cleanSrc = cleanSrc.replace(/^\.\.\/assets\//, "/assets/");
-                  } else if (cleanSrc.startsWith("assets/")) {
-                    cleanSrc = `/${cleanSrc}`;
-                  } else if (!cleanSrc.startsWith("/") && !cleanSrc.startsWith("http")) {
-                    cleanSrc = `/assets/img/posts/${cleanSrc}`;
+        {/* Main Article Content Container */}
+        <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-xl">
+          <div className="markdown-body prose dark:prose-invert max-w-none" suppressHydrationWarning>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+              components={{
+                img: ({ node, src, alt, ...props }) => {
+                  let cleanSrc = src;
+                  if (cleanSrc) {
+                    if (cleanSrc.startsWith("../assets/")) {
+                      cleanSrc = cleanSrc.replace(/^\.\.\/assets\//, "/assets/");
+                    } else if (cleanSrc.startsWith("assets/")) {
+                      cleanSrc = `/${cleanSrc}`;
+                    } else if (!cleanSrc.startsWith("/") && !cleanSrc.startsWith("http")) {
+                      cleanSrc = `/assets/img/posts/${cleanSrc}`;
+                    }
                   }
+                  return <img src={cleanSrc} alt={alt} {...props} className="rounded-2xl shadow-xl my-6 max-w-full h-auto mx-auto border border-slate-200/80 dark:border-slate-800/80" />;
                 }
-                return <img src={cleanSrc} alt={alt} {...props} className="rounded-xl shadow-md my-6 max-w-full h-auto mx-auto" />;
-              }
-            }}
-          >
-            {post.content}
-          </ReactMarkdown>
+              }}
+            >
+              {post.content}
+            </ReactMarkdown>
+          </div>
         </div>
 
       </article>
