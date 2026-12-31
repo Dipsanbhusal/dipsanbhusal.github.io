@@ -81,6 +81,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://dipsanbhusal.com.np/posts/en/2026-12-31-demo-blog-post</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dipsanbhusal.com.np/posts/en/2026-12-31-demo-blog-post" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://dipsanbhusal.com.np/posts/ne/2026-12-31-demo-blog-post" />
+    <image:image>
+      <image:loc>https://dipsanbhusal.com.np/assets/img/home/home-heading.jpg</image:loc>
+      <image:title>Demo Blog Post: Exploring Ideas, Code &amp; Notes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://dipsanbhusal.com.np/posts/ne/2026-12-31-demo-blog-post</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dipsanbhusal.com.np/posts/en/2026-12-31-demo-blog-post" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://dipsanbhusal.com.np/posts/ne/2026-12-31-demo-blog-post" />
+    <image:image>
+      <image:loc>https://dipsanbhusal.com.np/assets/img/home/home-heading.jpg</image:loc>
+      <image:title>नमुना ब्लग पोस्ट: विचार, प्रविधि र सिकाइ</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://dipsanbhusal.com.np/posts/en/2026-09-25-welcome-to-my-blog</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
