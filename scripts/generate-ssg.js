@@ -411,6 +411,15 @@ export function buildSSG() {
       lang: 'en',
     },
     {
+      path: '/nepdate',
+      title: 'Bikram Calendar & Date Converter (नेपाली पात्रो)',
+      description: 'Interactive Bikram Sambat (BS) to Gregorian (AD) Date Converter, monthly Nepali calendar, and today\'s date details.',
+      priority: '0.8',
+      changefreq: 'daily',
+      lang: 'en',
+      alternates: { en: '/nepdate', ne: '/nepdate' },
+    },
+    {
       path: '/links',
       title: 'Links & Resources',
       description: 'Useful links, external tools, repositories, and community resources.',
@@ -421,7 +430,7 @@ export function buildSSG() {
     {
       path: '/privacy-policy',
       title: 'Privacy Policy',
-      description: 'Privacy Policy for khumnath.com.np and associated applications including Nepdate.',
+      description: 'Privacy Policy for dipsanbhusal.com.np and associated applications including Nepdate.',
       priority: '0.4',
       changefreq: 'yearly',
       lang: 'en',
@@ -429,7 +438,7 @@ export function buildSSG() {
     {
       path: '/sitemap',
       title: 'Sitemap',
-      description: 'Full overview of all pages and posts available on khumnath.com.np.',
+      description: 'Full overview of all pages and posts available on dipsanbhusal.com.np.',
       priority: '0.5',
       changefreq: 'weekly',
       lang: 'en',
@@ -461,7 +470,7 @@ export function buildSSG() {
             </h1>
             <div class="flex items-center justify-center gap-4 text-sm text-gray-500">
               <time datetime="${post.date}">${new Date(post.date).toLocaleDateString(post.lang === 'ne' ? 'ne-NP' : 'en-US', { dateStyle: 'long' })}</time>
-              <span>By ${escapeHtml(post.author || 'khumnath')}</span>
+              <span>By ${escapeHtml(post.author || 'Dipsan Bhusal')}</span>
             </div>
           </header>
           <div class="markdown-body">
@@ -479,7 +488,7 @@ export function buildSSG() {
       type: 'article',
       lang: post.lang,
       date: post.date,
-      author: post.author || 'khumnath',
+      author: post.author || 'Dipsan Bhusal',
       tags: post.tags,
       alternates: post.alternates || {},
     });
@@ -493,7 +502,17 @@ export function buildSSG() {
     }
   }
 
-  // 3. Generate 404.html
+  // 3. Generate Admin Panel entry (excluded from sitemap.xml and marked noindex)
+  const adminMeta = `${generateMetaTags({
+    title: 'Admin Panel',
+    description: 'Content Manager for dipsanbhusal.com.np.',
+    url: '/admin',
+    type: 'website',
+    lang: 'en',
+  })}\n    <meta name="robots" content="noindex, nofollow" />`;
+  writeHtmlEntry(template, '/admin', adminMeta, '', 'en');
+
+  // 4. Generate 404.html
   const notFoundMeta = generateMetaTags({
     title: '404 - Page Not Found',
     description: 'The requested page could not be found.',
@@ -505,7 +524,7 @@ export function buildSSG() {
   // Copy 404.html to dist root
   fs.copyFileSync(path.join(DIST_DIR, '404', 'index.html'), path.join(DIST_DIR, '404.html'));
 
-  // 4. Generate sitemap.xml
+  // 5. Generate sitemap.xml
   const sitemapXml = generateSitemap(staticPages, posts);
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');

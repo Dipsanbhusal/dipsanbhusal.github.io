@@ -11,6 +11,7 @@ import Links from "./pages/Links";
 import Admin from "./pages/Admin";
 import Sitemap from "./pages/Sitemap";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import NepDate from "./pages/NepDate";
 import NotFound from "./pages/NotFound";
 
 const AppRoutes = () => {
@@ -21,6 +22,7 @@ const AppRoutes = () => {
       <Route path="/post-list" element={<Posts />} />
       <Route path="/archives" element={<Archives />} />
       <Route path="/projects" element={<Projects />} />
+      <Route path="/nepdate" element={<NepDate />} />
       <Route path="/links" element={<Links />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/sitemap" element={<Sitemap />} />

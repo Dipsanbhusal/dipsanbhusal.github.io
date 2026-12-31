@@ -2,6 +2,7 @@ import React from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useConfig } from "../utils/ConfigContext";
 import { useSearch } from "../utils/SearchContext";
+import { getTodayBS } from "../utils/nepaliDateHelper";
 import Footer from "./Footer";
 
 const SideNav = () => {
@@ -9,6 +10,7 @@ const SideNav = () => {
   const { openSearch } = useSearch();
   const location = useLocation();
   const navigate = useNavigate();
+  const todayBs = React.useMemo(() => getTodayBS(), []);
 
   const menuItems = conf.main.side_and_top_nav_buttons.map(btn => ({
     ...btn,
@@ -161,6 +163,29 @@ const SideNav = () => {
           ))}
         </div>
       </nav>
+
+      {/* Bikram Sambat Date Mini Widget */}
+      <div className="px-4 py-2">
+        <Link
+          to="/nepdate"
+          className="block p-3 rounded-2xl bg-gradient-to-tr from-rose-500/10 via-purple-500/5 to-indigo-500/10 border border-rose-200/60 dark:border-rose-900/40 hover:border-rose-500/50 dark:hover:border-rose-500/50 transition-all duration-300 group shadow-xs hover:shadow-md"
+        >
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              {currentLang === 'ne' ? 'आजको नेपाली मिति' : 'TODAY BS'}
+            </span>
+            <i className="fa fa-chevron-right text-[9px] text-slate-400 group-hover:text-rose-500 group-hover:translate-x-0.5 transition-all"></i>
+          </div>
+          <div className="text-xs font-black text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+            {todayBs ? (currentLang === 'ne' ? todayBs.shortFormattedNp : todayBs.shortFormattedEn) : 'नेपाली पात्रो'}
+          </div>
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 flex items-center justify-between">
+            <span>{todayBs ? (currentLang === 'ne' ? todayBs.dayNameNp : todayBs.dayNameEn) : ''}</span>
+            <span className="font-mono text-[9px] opacity-75">{todayBs ? todayBs.formattedAd : ''}</span>
+          </div>
+        </Link>
+      </div>
 
       {/* Footer Section */}
       <div className="px-5 pb-6 pt-3 border-t border-slate-200/50 dark:border-slate-800/50 mt-auto">

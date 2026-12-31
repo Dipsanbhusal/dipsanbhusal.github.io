@@ -18,6 +18,7 @@ export const conf = {
       { key: "post-list", icon: "fa fa-pencil-square-o" },
       { key: "archives", icon: "fa fa-archive" },
       { key: "projects", icon: "fa fa-cog" },
+      { key: "nepdate", icon: "fa fa-calendar" },
       { key: "links", icon: "fa fa-link" },
       { key: "privacy-policy", icon: "fa fa-shield" },
       { key: "about", icon: "fa fa-user-o" }
@@ -30,22 +31,96 @@ export const conf = {
 export const owner = {
   en: {
     brand: "Dipsan Bhusal",
+    brand_sub_text: "BBS Scholar | Business & Technology Enthusiast",
     home: {
       top_header_line1: "Thoughts, Notes & Experiments",
-      top_header_line2: "A personal digital space for technology and engineering"
+      top_header_line2: "A personal digital space for business studies, technology and ideas"
     },
     contacts: [
       { github: "Dipsanbhusal" }
+    ],
+    education: [
+      {
+        level: "Bachelor's Degree",
+        degree: "Bachelor of Business Studies (BBS)",
+        institution: "Prithvi Narayan Campus (Tribhuvan University)",
+        location: "Bagar, Pokhara",
+        duration: "2083 BS – Present",
+        status: "Currently Studying",
+        badge: "In Progress",
+        details: "Specializing in business management, accounting principles, financial markets, and economic dynamics.",
+        icon: "fa fa-graduation-cap"
+      },
+      {
+        level: "+2 / Higher Secondary (SLC)",
+        degree: "+2 Management (Commerce)",
+        institution: "Shree Chandra Secondary School",
+        location: "Bihadi, Parbat",
+        duration: "2081 – 2083 BS",
+        grade: "3.23 GPA",
+        badge: "Graduated",
+        honors: "Municipality Topper (Boys) — Bihadi Rural Municipality",
+        details: "Major subjects: Accountancy, Business Studies, and Economics.",
+        icon: "fa fa-university"
+      },
+      {
+        level: "Secondary Education Examination (SEE)",
+        degree: "Secondary Level (SEE)",
+        institution: "Secondary School",
+        location: "Nepal",
+        duration: "2081 BS",
+        grade: "3.20 GPA",
+        badge: "Completed",
+        details: "Major Focus: Economics with foundational business and social studies.",
+        icon: "fa fa-book"
+      }
     ]
   },
   ne: {
     brand: "दिप्सन भुसाल",
+    brand_sub_text: "बीबीएस विद्यार्थी | व्यवसाय तथा प्रविधि अनुरागी",
     home: {
       top_header_line1: "विचार, टिप्पणी र प्रविधि",
-      top_header_line2: "मेरो व्यक्तिगत डिजिटल डायरी"
+      top_header_line2: "मेरो व्यक्तिगत डिजिटल डायरी — व्यवसाय, प्रविधि र सिकाइका अनुभवहरू"
     },
     contacts: [
       { github: "Dipsanbhusal" }
+    ],
+    education: [
+      {
+        level: "स्नातक तह (Bachelor's)",
+        degree: "ब्याचलर्स इन बिजनेस स्टडिज (BBS)",
+        institution: "पृथ्वीनारायण क्याम्पस (त्रिभुवन विश्वविद्यालय)",
+        location: "बगर, पोखरा",
+        duration: "२०८३ – हालसम्म",
+        status: "हाल अध्ययनरत",
+        badge: "अध्ययनरत",
+        details: "व्यवसाय व्यवस्थापन, वित्तीय विश्लेषण, लेखा र आर्थिक सिद्धान्तहरूको गहन अध्ययन।",
+        icon: "fa fa-graduation-cap"
+      },
+      {
+        level: "+२ / उच्च माध्यमिक तह",
+        degree: "+२ व्यवस्थापन (Management)",
+        institution: "श्री चन्द्र माध्यमिक विद्यालय",
+        location: "विहादी, पर्वत",
+        duration: "२०८१ – २०८३",
+        grade: "३.२३ GPA",
+        badge: "उत्तीर्ण",
+        honors: "विहादी गाउँपालिका छात्रतर्फको टपर (Municipality Topper)",
+        details: "मुख्य विषयहरू: लेखा (Accountancy), व्यावसायिक अध्ययन (Business Studies) र अर्थशास्त्र (Economics)।",
+        icon: "fa fa-university"
+      },
+      {
+        level: "माध्यमिक शिक्षा परीक्षा (SEE)",
+        degree: "एसईई (SEE)",
+        institution: "माध्यमिक विद्यालय",
+        location: "नेपाल",
+        duration: "२०८१",
+        grade: "३.२० GPA",
+        badge: "उत्तीर्ण",
+        details: "ऐच्छिक मुख्य विषय: अर्थशास्त्र (Economics)।",
+        icon: "fa fa-book"
+      }
     ]
   }
 };

@@ -356,3 +356,70 @@
 body {
   top: 0px !important;
 }
+
+/* Admin Markdown Editor Theme Support */
+.admin-md-editor .rc-md-editor {
+  border: none !important;
+  background-color: transparent !important;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.dark .admin-md-editor .rc-md-navigation {
+  background-color: #0f172a !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+.dark .admin-md-editor .rc-md-navigation .button-wrap .button,
+.dark .admin-md-editor .rc-md-navigation .rc-md-navigation-icon {
+  color: #cbd5e1 !important;
+}
+
+.dark .admin-md-editor .rc-md-navigation .button-wrap .button:hover,
+.dark .admin-md-editor .rc-md-navigation .rc-md-navigation-icon:hover {
+  color: #ffffff !important;
+}
+
+.dark .admin-md-editor .editor-container .sec-md,
+.dark .admin-md-editor .editor-container .sec-md .input {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .admin-md-editor .editor-container .sec-html {
+  background-color: #0f172a !important;
+  border-left: 1px solid #1e293b !important;
+}
+
+.dark .admin-md-editor .custom-html-style {
+  color: #e2e8f0 !important;
+}
+
+.dark .admin-md-editor .custom-html-style h1,
+.dark .admin-md-editor .custom-html-style h2,
+.dark .admin-md-editor .custom-html-style h3,
+.dark .admin-md-editor .custom-html-style h4 {
+  color: #f8fafc !important;
+}
+
+.dark .admin-md-editor .custom-html-style code,
+.dark .admin-md-editor .custom-html-style pre {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .admin-md-editor .custom-html-style blockquote {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  border-left-color: #6366f1 !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .admin-md-editor .drop-wrap {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .admin-md-editor .drop-wrap .list-item:hover {
+  background-color: #1e293b !important;
+}
